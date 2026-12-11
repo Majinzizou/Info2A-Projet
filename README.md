@@ -5,19 +5,42 @@ Jeu en **Java** joué dans le terminal, réalisé pour le projet d'**Info2A**
 
 ## Le jeu
 
-Le joueur commence au centre d'un plateau de salles. Il se déplace, ramasse des
-bidons d'énergie et affronte des adversaires : à chaque combat, la force
-(énergie × inertie) la plus élevée l'emporte. L'énergie gagnée peut être transférée
-au collecteur, qui sert de score.
+Le joueur (`J`) commence au centre d'un plateau de salles. À chaque tour il se déplace d'une
+salle, puis tous les adversaires bougent à leur tour. Il faut neutraliser tous les adversaires
+en accumulant le plus d'énergie possible dans le **collecteur**, qui sert de score.
 
-- 3 niveaux de difficulté (taille du plateau, énergie de départ, nombre d'adversaires et de bidons) ;
-- 3 types d'adversaires :
-  - **Déterminé** : fonce sur le joueur s'il est plus fort, fuit sinon ;
-  - **Intelligent** : même logique, mais contourne les bords du plateau ;
-  - **Velléitaire** : se déplace de façon en partie aléatoire.
+<p align="center">
+  <img src="docs/captures/partie.png" width="520" alt="Une partie dans le terminal : un combat gagné puis un combat perdu">
+</p>
 
-La partie se termine quand le joueur n'a plus d'énergie ou quand tous les adversaires
-sont neutralisés.
+### Règles
+
+- **Énergie** : chaque déplacement coûte 1 point d'énergie (au maximum 100). À 0, la partie est perdue.
+- **Force** : `énergie × inertie`. L'inertie du joueur vaut 5 ; celle des adversaires est tirée au hasard entre 2 et 9.
+- **Combat** : en entrant dans la salle d'un adversaire, la force la plus grande l'emporte
+  (égalité au profit du joueur). Un adversaire vaincu disparaît et son énergie part dans le
+  collecteur ; un combat perdu met l'énergie du joueur à 0.
+- **Bidons** (`B`) : en entrant dans une salle qui en contient un, on choisit combien d'énergie y prélever.
+- **Transfert** : la commande `energie` envoie de l'énergie du joueur vers le collecteur
+  (il faut toujours garder au moins 1 point).
+
+### Les adversaires
+
+| Lettre | Type | Comportement |
+| :---: | --- | --- |
+| `D` | Déterminé | fonce vers le joueur s'il est plus fort que lui, s'enfuit sinon |
+| `I` | Intelligent | même logique, mais contourne les bords du plateau au lieu de rester bloqué |
+| `V` | Velléitaire | s'approche 6 fois sur 10, s'éloigne sinon, et reste parfois sur place |
+
+Chaque déplacement d'un adversaire lui coûte aussi 1 point d'énergie : à 0, il ne bouge plus.
+
+### Niveaux de difficulté
+
+| Niveau | Plateau | Énergie du joueur | Adversaires | Bidons | Énergie des adversaires |
+| --- | :---: | :---: | :---: | :---: | :---: |
+| Facile | 5 × 5 | 15 | 2 | 4 | 5 |
+| Normal | 5 × 5 | 10 | 3 | 3 | 8 |
+| Difficile | 7 × 7 | 8 | 5 | 2 | 10 |
 
 Commandes : `haut`, `bas`, `gauche`, `droite`, `energie`, `quitter`.
 
@@ -43,8 +66,8 @@ java -cp out Jeu
 | Classe | Rôle |
 | --- | --- |
 | `Jeu` | point d'entrée, boucle de jeu et niveaux de difficulté |
-| `Plateau`, `Salle` | grille de salles et placement des éléments |
+| `Plateau`, `Salle` | grille de salles, placement aléatoire et déplacement des éléments |
 | `Personnage`, `Joueur` | énergie, inertie, déplacements et combats |
-| `Adversaire` + 3 sous-classes | comportements des adversaires |
+| `Adversaire` + 3 sous-classes | comportement de chaque type d'adversaire |
 | `Bidon`, `Reservoir`, `Collecteur` | gestion de l'énergie |
 | `Lire` | lecture des saisies clavier |

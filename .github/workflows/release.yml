@@ -1,0 +1,32 @@
+name: Version jouable
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Construction du .jar
+        run: |
+          javac -encoding UTF-8 -d classes src/main/java/*.java
+          jar --create --file Jeu-Console.jar --main-class Jeu -C classes .
+
+      - name: Publication de la version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" Jeu-Console.jar \
+            --title "Version jouable $GITHUB_REF_NAME" \
+            --notes "Il faut Java 17 ou plus récent. Le jeu se joue dans un terminal : \`java -jar Jeu-Console.jar\`"

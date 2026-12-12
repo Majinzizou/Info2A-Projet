@@ -1,7 +1,9 @@
 # Projet Info2A — jeu de plateau en console
 
+[![Compilation](https://github.com/Majinzizou/L1-Info2A-Jeu-Console/actions/workflows/ci.yml/badge.svg)](https://github.com/Majinzizou/L1-Info2A-Jeu-Console/actions/workflows/ci.yml)
+
 Jeu en **Java** joué dans le terminal, réalisé pour le projet d'**Info2A**
-(Université de Bourgogne, 2024-2025).
+(Licence Informatique-Électronique 1re année, Université de Bourgogne, 2024-2025).
 
 ## Le jeu
 
@@ -45,6 +47,13 @@ Chaque déplacement d'un adversaire lui coûte aussi 1 point d'énergie : à 0, 
 Commandes : `haut`, `bas`, `gauche`, `droite`, `energie`, `quitter`.
 
 ## Lancer le projet
+
+**Sans rien compiler** : télécharger `Jeu-Console.jar` dans les [Releases](https://github.com/Majinzizou/L1-Info2A-Jeu-Console/releases/latest),
+puis dans un terminal (Java 17 ou plus récent) :
+
+```bash
+java -jar Jeu-Console.jar
+```
 
 **Maven** (Java 17) :
 
